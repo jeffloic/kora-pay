@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   KORA PAY — Design Tokens
+   Premium dark fintech · CEMAC region
+   Minimal, monochrome, one gold accent
+───────────────────────────────────────────── */
+
+:root {
+  /* Backgrounds */
+  --color-bg:              #0A0A0A;
+  --color-surface:         #111111;
+  --color-surface-raised:  #1A1A1A;
+
+  /* Borders */
+  --color-border:          #2A2A2A;
+  --color-border-accent:   #3A3A3A;
+
+  /* Text */
+  --color-text-primary:    #F5F5F5;
+  --color-text-secondary:  #A0A0A0;
+  --color-text-muted:      #606060;
+
+  /* Accent — used sparingly */
+  --color-gold:            #D4A843;
+  --color-gold-soft:       rgba(212, 168, 67, 0.12);
+  --color-gold-glow:       rgba(212, 168, 67, 0.15);
+  --color-gold-hover-glow: rgba(212, 168, 67, 0.30);
+
+  /* Glassmorphism */
+  --glass-bg:     rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.06);
+
+  /* Easing — snappy fintech, not spa */
+  --ease-snap:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:     cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:  cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Grid texture */
+  --grid-color:   rgba(255, 255, 255, 0.03);
+  --grid-size:    40px;
+}
+
+/* ─────────────────────────────────────────────
+   TAILWIND v4 THEME EXTENSION
+───────────────────────────────────────────── */
+
+@theme inline {
+  /* Fonts */
+  --font-display: var(--font-syne);
+  --font-body:    var(--font-inter);
+  --font-mono:    var(--font-mono);
+
+  /* Colors — mapped to Tailwind utilities */
+  --color-bg:             var(--color-bg);
+  --color-surface:        var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-border:         var(--color-border);
+  --color-border-accent:  var(--color-border-accent);
+  --color-text-primary:   var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted:     var(--color-text-muted);
+  --color-gold:           var(--color-gold);
+  --color-gold-soft:      var(--color-gold-soft);
+}
+
+/* ─────────────────────────────────────────────
+   BASE RESET
+───────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────────────────────────────────────────────
+   TYPOGRAPHY UTILITIES
+───────────────────────────────────────────── */
+
+.font-display {
+  font-family: var(--font-syne), sans-serif;
+}
+
+.font-mono-kora {
+  font-family: var(--font-mono), monospace;
+}
+
+/* ─────────────────────────────────────────────
+   GRID BACKGROUND TEXTURE
+   Very subtle — 1px lines at 40px spacing
+───────────────────────────────────────────── */
+
+.grid-texture {
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+/* ─────────────────────────────────────────────
+   GOLD RADIAL GLOW
+───────────────────────────────────────────── */
+
+.gold-glow {
+  background: radial-gradient(
+    ellipse at center,
+    var(--color-gold-glow) 0%,
+    transparent 70%
+  );
+}
+
+.gold-glow-hero {
+  background: radial-gradient(
+    ellipse 600px 600px at 65% 50%,
+    var(--color-gold-glow) 0%,
+    transparent 70%
+  );
+}
+
+/* ─────────────────────────────────────────────
+   GLASSMORPHISM CARD
+───────────────────────────────────────────── */
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+}
+
+/* ─────────────────────────────────────────────
+   BUTTON BASE
+───────────────────────────────────────────── */
+
+.btn-primary {
+  background-color: var(--color-gold);
+  color: #0A0A0A;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.2s var(--ease-snap),
+              box-shadow 0.2s var(--ease-snap),
+              transform 0.16s var(--ease-snap);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 20px var(--color-gold-hover-glow);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-accent);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-snap),
+              color 0.2s var(--ease-snap),
+              transform 0.16s var(--ease-snap);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* ─────────────────────────────────────────────
+   SCROLL REVEAL ANIMATION
+   translateY 16px only, threshold 0.1
+   No parallax — performance first
+───────────────────────────────────────────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s var(--ease-snap),
+              transform 0.4s var(--ease-snap);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────────
+   QR FLOAT ANIMATION
+   Subtle up-down 4s loop, 6px amplitude
+───────────────────────────────────────────── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────
+   REDUCED MOTION OVERRIDES
+───────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float {
+    animation: none;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   HOVER GUARD — touch devices
+───────────────────────────────────────────── */
+
+@media (hover: none) {
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    filter: none;
+    box-shadow: none;
+    border-color: var(--color-border-accent);
+    color: var(--color-text-primary);
+  }
+}
