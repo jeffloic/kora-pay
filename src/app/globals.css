@@ -252,14 +252,297 @@ body {
 
 /* ─────────────────────────────────────────────
    HOVER GUARD — touch devices
+   All interactive hover effects are gated here
 ───────────────────────────────────────────── */
 
-@media (hover: none) {
-  .btn-primary:hover,
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 20px var(--color-gold-hover-glow);
+  }
   .btn-secondary:hover {
-    filter: none;
-    box-shadow: none;
-    border-color: var(--color-border-accent);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   NAV COMPONENT
+───────────────────────────────────────────── */
+
+.nav-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.3s var(--ease-snap);
+}
+
+.nav-header.nav-scrolled {
+  background-color: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nav-bar {
+  height: 64px;
+  padding: 0 clamp(24px, 5vw, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-logo-symbol {
+  color: var(--color-gold);
+  font-size: 12px;
+  line-height: 1;
+  user-select: none;
+}
+
+.nav-logo-text {
+  font-family: var(--font-syne), sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-link {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-snap);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
     color: var(--color-text-primary);
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-signin {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-snap);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-signin:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+.nav-cta {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0a0a0a;
+  background-color: var(--color-gold);
+  border-radius: 4px;
+  padding: 9px 20px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition:
+    filter 0.2s var(--ease-snap),
+    box-shadow 0.2s var(--ease-snap),
+    transform 0.16s var(--ease-snap);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-cta:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 16px rgba(212, 168, 67, 0.35);
+  }
+}
+
+.nav-cta:active {
+  transform: scale(0.97);
+}
+
+.nav-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  transition: color 0.2s var(--ease-snap);
+  line-height: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-hamburger:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+/* Mobile menu — CSS transitions, not keyframes (interruptible) */
+.nav-mobile-menu {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  background-color: var(--color-surface);
+  /* Asymmetric: open snappy, close slightly faster */
+  transition:
+    max-height 0.25s var(--ease-out),
+    opacity 0.2s var(--ease-out);
+}
+
+.nav-mobile-menu.open {
+  max-height: 320px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-mobile-inner {
+  padding: 20px clamp(24px, 5vw, 80px);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 767px) {
+  .nav-center  { display: none; }
+  .nav-signin  { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-cta { padding: 8px 16px; font-size: 13px; }
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER COMPONENT
+───────────────────────────────────────────── */
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  }
+}
+
+.footer-col-heading {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+}
+
+.compliance-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  background: rgba(212, 168, 67, 0.06);
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.compliance-badge span {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 11px;
+  color: var(--color-gold);
+  letter-spacing: 0.08em;
+}
+
+.footer-link {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-snap);
+  width: fit-content;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-link:hover {
+    color: var(--color-text-primary);
+  }
+  .footer-link-gold:hover {
+    color: var(--color-gold);
+  }
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--color-surface-raised);
+  margin-top: 48px;
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-meta {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.footer-legal {
+  display: flex;
+  align-items: center;
+}
+
+.footer-legal-sep {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin: 0 8px;
+  user-select: none;
+}
+
+.footer-legal-link {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-snap);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-legal-link:hover {
+    color: var(--color-text-secondary);
   }
 }
