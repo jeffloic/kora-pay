@@ -837,3 +837,230 @@ body {
   .stat-card { animation: none; }
   .eyebrow-dot { animation: none; }
 }
+
+/* ─────────────────────────────────────────────
+   HOW IT WORKS SECTION
+───────────────────────────────────────────── */
+
+.hiw-section {
+  position: relative;
+  background: var(--color-bg);
+  padding: 120px clamp(24px, 5vw, 80px);
+  overflow: hidden;
+}
+
+.hiw-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255%2C255%2C255%2C0.03)' stroke-width='1'%3E%3Cpath d='M40 0L0 0 0 40'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 40px 40px;
+}
+
+/* ── Section header ── */
+
+.hiw-header {
+  text-align: center;
+  margin-bottom: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.hiw-header-inner {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity   0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+
+.hiw-header-inner.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hiw-eyebrow {
+  font-family: var(--font-syne), sans-serif;
+  font-size: 11px;
+  color: var(--color-gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hiw-heading {
+  font-family: var(--font-syne), sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 3.5vw, 52px);
+  color: var(--color-text-primary);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.hiw-subtext {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 17px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* ── Steps container ── */
+
+.hiw-steps {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+}
+
+/* Connector line — animates scaleX from left origin */
+.hiw-connector {
+  position: absolute;
+  top: 32px;
+  left: calc(16.66% + 32px);
+  right: calc(16.66% + 32px);
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #2a2a2a 15%,
+    #d4a843 50%,
+    #2a2a2a 85%,
+    transparent
+  );
+  pointer-events: none;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.8s var(--ease-out) 0.2s;
+}
+
+.hiw-connector.visible {
+  transform: scaleX(1);
+}
+
+/* ── Step card ── */
+
+.hiw-step {
+  flex: 1;
+  text-align: center;
+  padding: 0 32px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity   0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+  transition-delay: var(--step-delay, 0s);
+}
+
+.hiw-step.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Badge — circular number */
+.hiw-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  flex-shrink: 0;
+}
+
+.hiw-badge.active {
+  border-color: rgba(212, 168, 67, 0.5);
+  box-shadow:
+    0 0 20px rgba(212, 168, 67, 0.15),
+    inset 0 0 12px rgba(212, 168, 67, 0.05);
+}
+
+.hiw-step-num {
+  font-family: var(--font-mono), monospace;
+  font-size: 15px;
+  color: var(--color-gold);
+  letter-spacing: 0.05em;
+}
+
+/* Icon row */
+.hiw-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Small meta tag */
+.hiw-step-tag {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* Step title */
+.hiw-step-title {
+  font-family: var(--font-syne), sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+}
+
+/* Step body */
+.hiw-step-body {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+/* ── Mobile ── */
+
+@media (max-width: 767px) {
+  .hiw-section { padding: 80px clamp(24px, 5vw, 80px); }
+  .hiw-connector { display: none; }
+
+  .hiw-steps {
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .hiw-step {
+    text-align: left;
+    padding: 0;
+  }
+
+  .hiw-badge { margin: 0 0 20px 0; }
+  .hiw-icon  { justify-content: flex-start; }
+  .hiw-step-body { max-width: 100%; margin: 0; }
+}
+
+/* ── Reduced motion ── */
+
+@media (prefers-reduced-motion: reduce) {
+  .hiw-header-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hiw-step {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hiw-connector {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+}
